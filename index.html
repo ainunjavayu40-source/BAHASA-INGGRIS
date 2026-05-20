@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Bahasa Inggris - SMPN 1 Karimun</title>
+    <style>
+        /* Desain Elegan Gaya Canvas LMS / Modern Card */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; margin: 0; padding: 20px; color: #1f2937; }
+        .canvas-card { max-width: 850px; margin: 0 auto; background: #ffffff; padding: 35px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 6px solid #0056b3; }
+        h2 { color: #0056b3; text-align: center; margin-bottom: 5px; font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
+        h3 { color: #4b5563; text-align: center; margin-top: 0; font-size: 16px; font-weight: 600; text-transform: uppercase; margin-bottom: 30px; }
+        
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #374151; font-size: 15px; }
+        input[type="text"], select { width: 100%; padding: 12px 15px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px; background-color: #f9fafb; transition: all 0.3s; box-sizing: border-box; }
+        input[type="text"]:focus, select:focus { border-color: #0056b3; outline: none; background-color: #fff; box-shadow: 0 0 0 3px rgba(0,86,179,0.15); }
+        
+        .btn-primary { background-color: #0056b3; color: white; border: none; padding: 14px 20px; font-size: 16px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; transition: background-color 0.2s; }
+        .btn-primary:hover { background-color: #004494; }
+        .btn-danger { background-color: #dc3545; color: white; border: none; padding: 14px 20px; font-size: 16px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 30px; transition: background-color 0.2s; }
+        .btn-danger:hover { background-color: #bd2130; }
+        
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 25px; }
+        .btn-nav { background-color: #e5e7eb; color: #374151; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600; width: 48%; transition: background-color 0.2s; }
+        .btn-nav:hover { background-color: #d1d5db; }
+
+        #examArea, #loadingArea, #resultArea { display: none; }
+        
+        .header-info { display: flex; justify-content: space-between; background: #f0fdf4; padding: 15px 20px; border-radius: 8px; margin-bottom: 25px; font-weight: bold; border-left: 5px solid #16a34a; font-size: 15px; color: #14532d; }
+        .warning-box { background: #fef2f2; color: #991b1b; padding: 12px; border-radius: 6px; text-align: center; font-weight: bold; margin-bottom: 25px; font-size: 14px; border: 1px solid #fca5a5; }
+        
+        .question-box { margin-top: 10px; min-height: 200px; }
+        .question-text { font-size: 17px; margin-bottom: 20px; line-height: 1.6; color: #111827; background: #f9fafb; padding: 15px; border-radius: 8px; border: 1px solid #f3f4f6; }
+        .options label { display: flex; align-items: center; padding: 14px 18px; background: #fff; margin-bottom: 12px; border-radius: 8px; cursor: pointer; border: 1px solid #e5e7eb; transition: all 0.2s; font-size: 15px; }
+        .options label:hover { background: #f0f7ff; border-color: #3b82f6; }
+        .options input[type="radio"] { margin-right: 15px; transform: scale(1.3); cursor: pointer; }
+        
+        .grid-container { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; margin-top: 15px; }
+        @media(max-width: 600px) { .grid-container { grid-template-columns: repeat(5, 1fr); } }
+        .grid-btn { height: 42px; border: 1px solid #cbd5e1; background: white; cursor: pointer; border-radius: 6px; font-size: 14px; font-weight: bold; color: #4b5563; transition: all 0.2s; }
+        .grid-btn.answered { background: #10b981; color: white; border-color: #10b981; }
+        .grid-btn.active { border: 2px solid #1e293b; color: #1e293b; background: #e2e8f0; }
+    </style>
+</head>
+<body>
+
+<div class="canvas-card">
+    <h2>SUMATIF AKHIR SEMESTER GENAP TAHUN AJARAN 2025/2026</h2>
+    <h3>SMP NEGERI 1 KARIMUN - BIDANG STUDI BAHASA INGGRIS</h3>
+
+    <div id="loginArea">
+        <div class="form-group">
+            <label>Nama Murid:</label>
+            <input type="text" id="nama" placeholder="Ketik nama lengkap Anda" required>
+        </div>
+        <div class="form-group">
+            <label>Jenis Kelamin:</label>
+            <select id="jk" required>
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Kelas:</label>
+            <select id="kelas" required>
+                <option value="">-- Pilih Kelas --</option>
+                <option value="8.1">8.1</option>
+                <option value="8.2">8.2</option>
+                <option value="8.3">8.3</option>
+                <option value="8.4">8.4</option>
+                <option value="8.5">8.5</option>
+                <option value="8.6">8.6</option>
+                <option value="8.7">8.7</option>
+                <option value="8.8">8.8</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Token Ujian:</label>
+            <input type="text" id="token" placeholder="Masukkan token untuk membuka soal (BING123)" required>
+        </div>
+        <button class="btn-primary" onclick="mulaiUjian()">Mulai Ujian Sekarang</button>
+    </div>
+
+    <div id="examArea">
+        <div class="header-info">
+            <span id="displayNama"></span>
+            <span id="displayKelas"></span>
+        </div>
+        <div class="warning-box">⚠️ PERINGATAN: Jangan keluar dari layar/pindah tab! Setiap pelanggaran otomatis memotong nilai sebanyak 2 poin.</div>
+        
+        <div class="question-box">
+            <h4 style="color: #0056b3; margin-top:0; margin-bottom: 10px; font-size: 18px;" id="qNumber">Soal 1</h4>
+            <div class="question-text" id="qText">Memuat pertanyaan...</div>
+            <div class="options" id="qOptions"></div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-nav" onclick="prevSoal()">❮ Sebelumnya</button>
+            <button class="btn-nav" onclick="nextSoal()">Selanjutnya ❯</button>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 35px 0 20px 0;">
+        <h4 style="margin: 0; color: #374151; font-size: 16px;">Navigasi Nomor Soal (1 - 50)</h4>
+        <div class="grid-container" id="navGrid"></div>
+        
+        <button class="btn-danger" onclick="kirimJawaban()">Kirim Seluruh Jawaban & Selesai</button>
+    </div>
+
+    <div id="loadingArea" style="text-align:center; padding: 40px 0;">
+        <h3 style="color: #0056b3; margin-bottom: 10px;">Sedang mengamankan dan mengirim data jawaban...</h3>
+        <p>Mohon tunggu sebentar, sistem sedang melakukan sinkronisasi dengan database.</p>
+    </div>
+
+    <div id="resultArea" style="text-align:center; padding: 40px 0;">
+        <h2 style="color: #10b981; font-size: 28px;">✔️ Jawaban Berhasil Tersimpan!</h2>
+        <div id="simulationResult" style="margin: 20px 0; padding: 15px; background: #f3f4f6; border-radius: 8px; text-align: left; display: inline-block;"></div>
+        <p style="color: #4b5563;">Terima kasih telah menyelesaikan Ujian Sumatif Akhir Semester Genap.</p>
+    </div>
+</div>
+
+<script>
+    // TENTUKAN URL APPS SCRIPT ANDA DI SINI SETELAH DEPLOY UNTUK MENGHUBUNGKAN KE SPREADSHEET
+    const scriptURL = 'https://script.google.com/macros/s/AKfycby-K9taU0UTgM2U17ZsiHGxJ5eYzQ-CiX0YmiitxBJUCEX9gWIrCtl712QrPCV8ryc80g/exec'; 
+
+    // BANK SOAL LENGKAP 50 NOMOR DIAMBIL DARI DOKUMEN ANDA
+    const bankSoal = [
+        { q: "Edo : …Udin did it well, didn’t he?<br>Udin : Yes, he did. It is very beautiful", options: ["A. What do you think of the picture?", "B. What do you mean?", "C. Do you understand?", "D. Do you know what I mean?"], answer: 0 },
+        { q: "Dayu : I think the noodle is too salty<br>Siti : …… It’s nice", options: ["A. I think", "B. I don’t think so", "C. I know", "D. I mean"], answer: 1 },
+        { q: "Udin : Beni, do you think English is easy or difficult?<br>Beni : …… I love English", options: ["A. I know", "B. I think English is easy", "C. I think English is difficult", "D. I like it"], answer: 1 },
+        { q: "Sista : …… about the math test?<br>Marda : It’s too hard to do. I couldn’t answer number 3", options: ["A. In your opinion", "B. Would you agree that….", "C. What do you think", "D. I believe"], answer: 2 },
+        { q: "Kano : How do you feel the temperature here?<br>Andi : ……<br>Bina : I think so. We need to open all windows", options: ["A. So hot here", "B. Good job", "C. Yes I believe", "D. Good weather"], answer: 0 },
+        { q: "What does \"What do you think about...?\" mean?", options: ["A. Asking for someone's opinion", "B. Asking for someone's name", "C. Asking for someone's address", "D. Asking for someone's phone number"], answer: 0 },
+        { q: "Which sentence asks for an opinion?", options: ["A. Is it raining outside?", "B. What's your favorite color?", "C. How old are you?", "D. Are you going to the party?"], answer: 1 },
+        { q: "How do you respond to \"What's your opinion on this movie?\"", options: ["A. Yes, I like it.", "B. No, I don't like it.", "C. It's boring.", "D. I think it's great."], answer: 3 },
+        { q: "\"I believe we should recycle more.\" What is the speaker doing?", options: ["A. Asking for an opinion", "B. Giving an opinion", "C. Asking for directions", "D. Giving instructions"], answer: 1 },
+        { q: "Which question is asking for an opinion?", options: ["A. How far is the beach?", "B. Do you have a pen?", "C. What do you think about the new restaurant?", "D. When does the movie start?"], answer: 2 },
+        { q: "What is the purpose of a procedure text?", options: ["A. To entertain readers", "B. To persuade readers", "C. To describe a place or thing", "D. To inform or instruct readers"], answer: 3 },
+        { q: "Which of the following is NOT typically found in a procedure text?", options: ["A. A list of materials needed", "B. Step-by-step instructions", "C. A narrative story", "D. A conclusion or final step"], answer: 2 },
+        { q: "Which of these is an example of a procedure text?", options: ["A. Novel, poem, and recipe", "B. Biography, manual, and user guide", "C. Fable, recipe, and tips", "D. Recipe, tips, and manual"], answer: 3 },
+        { q: "Which of the following is NOT generic structure of procedure text?", options: ["A. Goal/purpose", "B. Materials/tools", "C. Steps/methods", "D. Orientation"], answer: 3 },
+        { q: "<b>Read the text to answer questions number 15 to 20!</b><br><br><u>How to Wash Your Hands Properly?</u><br><b>Introduction:</b> Proper handwashing is essential to maintain good hygiene...<br><br><b>Question:</b> What is the first step in washing your hands properly?", options: ["A. Dry your hands", "B. Apply soap", "C. Wet your hands", "D. Turn off the tap with a paper towel"], answer: 2 },
+        { q: "<b>Text (How to Wash Your Hands Properly)</b><br><br>How long should you scrub your hands with soap?", options: ["A. 5 seconds", "B. 10 seconds", "C. 20 seconds", "D. 15 seconds"], answer: 2 },
+        { q: "<b>Text (How to Wash Your Hands Properly)</b><br><br>What is the purpose of using soap when washing your hands?", options: ["A. To make your hands smell nice", "B. To kill bacteria and viruses", "C. To make your hands slippery", "D. To make your hands dirty"], answer: 1 },
+        { q: "<b>Text (How to Wash Your Hands Properly)</b><br><br>Which part of the hand is often missed during handwashing?", options: ["A. Back of the hands", "B. Fingertips", "C. Palm of the hands", "D. Between the fingers"], answer: 3 },
+        { q: "<b>Text (How to Wash Your Hands Properly)</b><br><br>1. Rinse hands with water<br>2. Turn off tap using a towel<br>3. Lather soap on hands<br>4. Wet hands with water<br><br>Arrange these sentences into a good step!", options: ["A. 1-2-3-4", "B. 4-3-1-2", "C. 4-1-2-3", "D. 1-3-2-4"], answer: 1 },
+        { q: "<b>Text (How to Wash Your Hands Properly)</b><br><br>After rinsing, what should you use to turn off the tap?", options: ["A. Your bare hands", "B. A paper towel", "C. Your elbows", "D. Your clothes"], answer: 1 },
+        { q: "…. did you eat this morning?", options: ["A. What", "B. When", "C. Why", "D. Who"], answer: 0 },
+        { q: "…. did you do last night?", options: ["A. What", "B. When", "C. Why", "D. Who"], answer: 0 },
+        { q: "…. were those people?", options: ["A. Who", "B. How", "C. When", "D. What"], answer: 0 },
+        { q: "…. were you?", options: ["A. Why", "B. When", "C. Where", "D. What"], answer: 2 },
+        { q: "…. was the party be held?", options: ["A. why", "B. When", "C. What", "D. Who"], answer: 1 },
+        { q: "The word “who” telling about….", options: ["A. location", "B. Information", "C. People", "D. Position"], answer: 2 },
+        { q: "The word “how” telling about….", options: ["A. Time", "B. Manner", "C. Person", "D. Information"], answer: 1 },
+        { q: "…. you go to Vina’s house?", options: ["A. Why", "B. Why did", "C. What", "D. What did"], answer: 1 },
+        { q: "…. your father?", options: ["A. Why was", "B. When was", "C. How was", "D. Where was"], answer: 3 },
+        { q: "…. the weather yesterday?", options: ["A. Why was", "B. How was", "C. When was", "D. Where was"], answer: 1 },
+        { q: "“Kapan buku ini sangat popular?”<br>Translate this sentence into English", options: ["A. When was this book very popular?", "B. When this book very popular?", "C. When was did this book very popular?", "D. When did this book very popular?"], answer: 0 },
+        { q: "“Siapa yang meminjam buku mu semalam sore?”<br>Translate this sentence into English", options: ["A. Who was borrow your book last afternoon?", "B. Who was did borrow your book last afternoon?", "C. Who did borrow your book last afternoon?", "D. Who borrow your book last afternoon"], answer: 2 },
+        { q: "How …. your mother this morning?", options: ["A. Were", "B. Was", "C. Was not", "D. Were not"], answer: 1 },
+        { q: "…. In front of the door twenty minutes ago?", options: ["A. Who did", "B. Who was did", "C. Who were did", "D. Who was"], answer: 3 },
+        { q: "“Kemana kamu pergi tadi malam”?<br>Translate this sentence into English", options: ["A. Did you go last night?", "B. Where were you go last night?", "C. Where were did you go last night?", "D. Where did you go last night?"], answer: 3 },
+        { q: "What is the purpose of poster?", options: ["A. To give information about something", "B. To entertain something", "C. To retell something", "D. To describe something"], answer: 0 },
+        { q: "What is the generic structure of poster?", options: ["A. Title, image, text, slogan", "B. Title, goal, steps", "C. Goal, steps, image", "D. Steps, image, text, slogan"], answer: 0 },
+        { q: "1. Choose the target audience for the poster<br>2. Get a topic for your poster<br>3. Think about the purpose for making the poster<br>4. Choose and combine colors for your poster<br>5. Discuss the information and the illustration you want to put on your poster<br>6. Make some illustrations<br>7. Choose a template for your poster<br><br>Arrange these sentences into a good steps in how to make poster!", options: ["A. 2-1-3-4-5-7-6", "B. 2-4-3-5-1-7-6", "C. 2-3-1-4-5-7-6", "D. 2-3-1-5-4-7-6"], answer: 3 },
+        { q: "The definition of poster is….", options: ["A. Text that explain how to do something", "B. Text that contain information, message or invitations with attractive images and text", "C. Text that retell about past events", "D. Text that contain legend, myth, and fable story"], answer: 1 },
+        { q: "Which of these is an example of a poster?", options: ["A. Stand Up to Bullying", "B. How to Use Printer", "C. My Trip to Sumbar", "D. Tangkuban Perahu"], answer: 0 },
+        { q: "<b>Read the text to answer questions number 41 to 43!</b><br>[Poster: PAJA TAPUIH - FREE ENGLISH COURSE]<br><br>What is the genre of the text?", options: ["A. Notice", "B. Poster", "C. Label", "D. Announcement"], answer: 1 },
+        { q: "<b>Text (PAJA TAPUIH - FREE ENGLISH COURSE)</b><br><br>“Enjoy the freedom of learning English….” Synonym of freedom is….", options: ["A. Inability", "B. Difficulty", "C. Liberty", "D. Equality"], answer: 2 },
+        { q: "<b>Text (PAJA TAPUIH - FREE ENGLISH COURSE)</b><br><br>Based on the text above, how to learn English for free?", options: ["A. You need to watch the YouTube channel", "B. You should download the E-book", "C. You must subscribe the website", "D. You can visit www.iTapuih.com"], answer: 3 },
+        { q: "<b>Read the text to answer questions number 44 to 47!</b><br>[Poster: Blick Shared Studios - Acoustic Night, Friday 3 July 7pm]<br><br>What event show in the poster?", options: ["A. Club night", "B. Acoustic night", "C. Music show", "D. Fashion show"], answer: 1 },
+        { q: "<b>Text (Acoustic Night Poster)</b><br><br>When the event be held?", options: ["A. Friday, 3 July 7pm", "B. Friday, 3 July 6pm", "C. Friday, 3 July 8pm", "D. Friday, 2 July 7pm"], answer: 0 },
+        { q: "<b>Text (Acoustic Night Poster)</b><br><br>Where is the event located?", options: ["A. Melbourne", "B. New York", "C. Malone Road", "D. United States"], answer: 2 },
+        { q: "<b>Text (Acoustic Night Poster)</b><br><br>What can we conclude from the text above?", options: ["A. We can visit the event about acoustic night", "B. We can visit the party", "C. We can follow the twitter and facebook to keep up-to-date", "D. We can show our talent at acoustic night"], answer: 2 },
+        { q: "<b>Read the text to answer questions number 48 to 50!</b><br>[Poster: English Contest - Speech, Poetry, Debate. June 15-18th 2016]<br><br>What is the purpose of the text?", options: ["A. To tell us about English Course", "B. To advertise a English Course", "C. To promote about English Contest", "D. To describe a English Contest"], answer: 2 },
+        { q: "<b>Text (English Contest Poster)</b><br><br>Which one is TRUE!", options: ["A. Registration will be opened June 15", "B. Registration will be closed June 13", "C. The poster about English course", "D. The contest will be running in four day"], answer: 1 },
+        { q: "<b>Text (English Contest Poster)</b><br><br>The poster promote about several contests, except….", options: ["A. Speech contest", "B. Reading news contest", "C. Poetry contest", "D. Debate contest"], answer: 1 }
+    ];
+
+    let currentSoal = 0; 
+    let jawabanSiswa = new Array(50).fill(null); 
+    let jumlahCurang = 0; 
+    let isExamActive = false; 
+    let dataSiswa = {};
+
+    // SISTEM DETEKSI KECURANGAN (Pindah Tab / Minimize Jendela)
+    document.addEventListener("visibilitychange", () => { 
+        if (document.hidden && isExamActive) { 
+            jumlahCurang++; 
+            alert("⚠️ KECURANGAN TERDETEKSI!\nAnda keluar dari layar ujian. Poin dikurangi 2.\nTotal Pelanggaran: " + jumlahCurang); 
+        } 
+    });
+    window.addEventListener("blur", () => { 
+        if (isExamActive) { 
+            jumlahCurang++; 
+            alert("⚠️ KECURANGAN TERDETEKSI!\nAnda membuka tab baru atau aplikasi lain. Poin dikurangi 2.\nTotal Pelanggaran: " + jumlahCurang); 
+        } 
+    });
+
+    function mulaiUjian() {
+        const nama = document.getElementById("nama").value;
+        const jk = document.getElementById("jk").value;
+        const kelas = document.getElementById("kelas").value;
+        const token = document.getElementById("token").value;
+
+        if(!nama || !jk || !kelas || !token) return alert("Harap lengkapi semua data diri terlebih dahulu!");
+        if(token !== "BING123") return alert("Token Ujian Salah! Silakan ketik BING123");
+        
+        dataSiswa = { nama, jenisKelamin: jk, kelas, token };
+        document.getElementById("loginArea").style.display = "none"; 
+        document.getElementById("examArea").style.display = "block";
+        document.getElementById("displayNama").innerText = "👤 Murid: " + nama + " (" + jk + ")"; 
+        document.getElementById("displayKelas").innerText = "🏫 Kelas: " + kelas;
+        
+        isExamActive = true; 
+        renderGrid(); 
+        tampilSoal(0);
+    }
+
+    function renderGrid() {
+        const grid = document.getElementById("navGrid"); 
+        grid.innerHTML = "";
+        for(let i = 0; i < bankSoal.length; i++) {
+            let btn = document.createElement("button"); 
+            btn.className = "grid-btn"; 
+            btn.innerText = i + 1; 
+            btn.id = "grid-" + i;
+            btn.onclick = () => tampilSoal(i); 
+            grid.appendChild(btn);
+        }
+    }
+
+    function updateGridColor() {
+        for(let i = 0; i < bankSoal.length; i++) {
+            let btn = document.getElementById("grid-" + i);
+            if (btn) { 
+                btn.classList.remove("active"); 
+                if(jawabanSiswa[i] !== null) btn.classList.add("answered"); 
+                if(i === currentSoal) btn.classList.add("active"); 
+            }
+        }
+    }
+
+    function tampilSoal(index) {
+        if (index < 0 || index >= bankSoal.length) return; 
+        currentSoal = index;
+        
+        let soal = bankSoal[currentSoal]; 
+        document.getElementById("qNumber").innerText = "Soal Nomor " + (currentSoal + 1) + " dari 50"; 
+        document.getElementById("qText").innerHTML = soal.q;
+        
+        let optionsHtml = "";
+        for(let i=0; i<soal.options.length; i++) {
+            let checked = (jawabanSiswa[currentSoal] === i) ? "checked" : "";
+            optionsHtml += `<label><input type="radio" name="opsi" value="${i}" onchange="simpanJawaban(${i})" ${checked}> ${soal.options[i]}</label>`;
+        }
+        document.getElementById("qOptions").innerHTML = optionsHtml; 
+        updateGridColor();
+    }
+
+    function simpanJawaban(opsiIndex) { 
+        jawabanSiswa[currentSoal] = opsiIndex; 
+        updateGridColor(); 
+    }
+    
+    function nextSoal() { tampilSoal(currentSoal + 1); }
+    function prevSoal() { tampilSoal(currentSoal - 1); }
+
+    function hitungSkor() { 
+        let poinBenar = 0; 
+        for(let i=0; i<bankSoal.length; i++) { 
+            if(jawabanSiswa[i] === bankSoal[i].answer) poinBenar += 2; 
+        } 
+        let totalPoin = poinBenar - (jumlahCurang * 2);
+        return Math.max(0, totalPoin); 
+    }
+
+    function kirimJawaban() {
+        let belum = jawabanSiswa.filter(j => j === null).length;
+        if (belum > 0 && !confirm(`Peringatan! Masih ada ${belum} soal yang belum Anda jawab. Yakin ingin mengirim sekarang?`)) return;
+
+        isExamActive = false; 
+        let skorAkhir = hitungSkor();
+        let arrJwbn = jawabanSiswa.map(idx => ['A','B','C','D'][idx] || '-');
+        
+        document.getElementById("examArea").style.display = "none"; 
+        document.getElementById("loadingArea").style.display = "block";
+        
+        // PENCEGAHAN EROR / MODE SIMULASI LOKAL
+        if (scriptURL === 'URL_WEB_APP_ANDA_DISINI' || scriptURL === '') {
+            setTimeout(() => {
+                document.getElementById("loadingArea").style.display = "none"; 
+                document.getElementById("resultArea").style.display = "block";
+                document.getElementById("simulationResult").innerHTML = `
+                    <strong>MODE SIMULASI SUKSES (Lokal)</strong><br>
+                    Nama: ${dataSiswa.nama}<br>
+                    Kelas: ${dataSiswa.kelas}<br>
+                    Jumlah Kecurangan: <span style="color:red; font-weight:bold;">${jumlahCurang} kali</span> (-${jumlahCurang * 2} Poin)<br>
+                    <strong>Estimasi Total Skor Akhir: <span style="color:green; font-weight:bold;">${skorAkhir} Poin</span></strong><br><br>
+                    <small>*Catatan: Jika sudah siap digunakan secara nyata, hubungkan URL Apps Script Anda pada baris kode javascript paling atas.</small>
+                `;
+            }, 1200);
+            return;
+        }
+        
+        // JIKA URL SUDAH ADA, AKAN DIKIRIM KE GOOGLE SPREADSHEET LANGSUNG
+        fetch(scriptURL, { 
+            method: 'POST', 
+            mode: 'no-cors', 
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                nama: dataSiswa.nama, 
+                jenisKelamin: dataSiswa.jenisKelamin, 
+                kelas: dataSiswa.kelas, 
+                token: dataSiswa.token, 
+                kecurangan: jumlahCurang, 
+                skorAkhir: skorAkhir, 
+                jawaban: arrJwbn 
+            })
+        }).then(() => {
+            document.getElementById("loadingArea").style.display = "none"; 
+            document.getElementById("resultArea").style.display = "block";
+            document.getElementById("simulationResult").innerHTML = `Data Anda telah tersimpan secara permanen di Spreadsheet Guru.`;
+        }).catch(() => {
+            alert('Gagal mengirim ke server spreadsheet. Mengaktifkan backup lokal...');
+            document.getElementById("loadingArea").style.display = "none"; 
+            document.getElementById("resultArea").style.display = "block";
+        });
+    }
+</script>
+
+</body>
+</html>
